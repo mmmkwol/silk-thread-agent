@@ -1,0 +1,8 @@
+api_configs.json
+logs/
+sessions/
+daily_logs/
+silk_threads/
+workspace/
+__pycache__/
+*.pyc

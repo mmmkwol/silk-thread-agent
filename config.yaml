@@ -1,0 +1,60 @@
+# 丝线Agent 配置文件
+
+# 服务器配置
+server:
+  host: "127.0.0.1"           # 监听地址，0.0.0.0=所有网卡（公网可访问，注意安全），127.0.0.1=仅本机
+  port: 7860                  # 监听端口
+
+# 上下文控制
+context:
+  max_history_tokens: 4000      # 论文默认滑动窗口token上限
+  max_silk_tokens: 2500         # 论文算法章节的丝线注入预算
+  total_budget: 32000           # 总上下文预算
+  max_output_tokens: 8192       # 模型输出最大token
+
+# 路径配置
+paths:
+  system_prompt: "config/system_prompt.md"
+  safety_rules: "config/safety.md"
+  silk_root: "silk_threads/"
+  index_file: "silk_threads/_index.json"
+  daily_logs: "daily_logs/"
+  sessions: "sessions/"
+
+# 检索配置
+retrieval:
+  manhattan_threshold: 3        # 曼哈顿距离阈值
+  keyword_weight: 0.3           # 关键词路权重
+  coordinate_weight: 0.7        # 坐标路权重
+
+# API调用配置
+api_call:
+  timeout: 60                   # 超时秒数
+  max_retries: 2                # 最大重试次数
+  retry_delay: 2                # 重试间隔秒数
+
+# 记笔记配置
+note:
+  auto_note: true               # 每轮问答独立生成一条结构化记忆
+
+# 论文中的三个最小工具；安全在代码层执行。
+tools:
+  max_rounds: 8
+  workspace: "./workspace"
+  readable_paths:
+    - "./workspace"
+    - "./daily_logs"
+    - "./silk_threads"
+    - "./sessions"
+  protected_files:
+    - "core.py"
+    - "app.py"
+    - "api_manager.py"
+    - "persistence.py"
+    - "launch_utils.py"
+    - "config.yaml"
+    - "api_configs.json"
+    - "requirements.txt"
+    - "_index.json"
+  max_read_size: 10000
+  max_search_lines: 50

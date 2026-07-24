@@ -1,0 +1,14 @@
+[
+  {
+    "name": "DeepSeek",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key": "sk-your-api-key-here",
+    "model": "deepseek-chat"
+  },
+  {
+    "name": "本地Qwen",
+    "base_url": "http://localhost:8000/v1",
+    "api_key": "not-needed",
+    "model": "qwen3.5-14b"
+  }
+]
